@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CardCraft — Digital Business Card Generator</title>
+  <meta name="description" content="Create stunning digital business cards with multiple templates. Download as image or PDF instantly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background Orbs -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 32 32" fill="none"><rect x="2" y="6" width="28" height="20" rx="4" fill="url(#lg1)"/><rect x="6" y="12" width="8" height="8" rx="4" fill="white" opacity="0.9"/><rect x="17" y="12" width="9" height="2" rx="1" fill="white" opacity="0.8"/><rect x="17" y="16" width="6" height="2" rx="1" fill="white" opacity="0.5"/><defs><linearGradient id="lg1" x1="2" y1="6" x2="30" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs></svg>
+        </div>
+        <span class="logo-text">CardCraft</span>
+      </div>
+      <nav class="header-nav">
+        <span class="nav-badge">✨ Free &amp; Open</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">Digital Business Cards</div>
+      <h1 class="hero-title">Create Cards That <br/><span class="gradient-text">Leave an Impression</span></h1>
+      <p class="hero-subtitle">Design stunning professional business cards in minutes. Choose from beautiful templates, add your details, and download instantly.</p>
+    </div>
+  </section>
+
+  <!-- Main App -->
+  <main class="app-container">
+    <div class="app-layout">
+
+      <!-- LEFT: Form Panel -->
+      <aside class="form-panel glass-panel">
+        <div class="panel-header">
+          <h2>Your Details</h2>
+          <p>Fill in your info to generate your card</p>
+        </div>
+
+        <!-- Profile Image -->
+        <div class="form-section">
+          <label class="section-label">Profile Photo</label>
+          <div class="image-upload-area" id="imageUploadArea" onclick="document.getElementById('profileImageInput').click()">
+            <div class="image-preview-wrapper" id="imagePreviewWrapper">
+              <img id="profileImagePreview" src="" alt="Profile" style="display:none" />
+              <div class="image-placeholder" id="imagePlaceholder">
+                <div class="upload-icon">
+                  <svg viewBox="0 0 24 24" fill="none" width="32" height="32"><path d="M12 16V8M8 12l4-4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 16.2A4 4 0 0018 9h-1.26A8 8 0 104 15.25" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <span>Upload Photo</span>
+                <span class="upload-hint">PNG, JPG up to 5MB</span>
+              </div>
+            </div>
+            <input type="file" id="profileImageInput" accept="image/*" hidden />
+          </div>
+        </div>
+
+        <!-- Personal Info -->
+        <div class="form-section">
+          <label class="section-label">Personal Info</label>
+          <div class="form-grid">
+            <div class="input-group full-width">
+              <label for="fullName">Full Name *</label>
+              <input type="text" id="fullName" placeholder="Alex Johnson" class="form-input" />
+            </div>
+            <div class="input-group full-width">
+              <label for="jobTitle">Job Title</label>
+              <input type="text" id="jobTitle" placeholder="Senior Designer &amp; Developer" class="form-input" />
+            </div>
+            <div class="input-group full-width">
+              <label for="company">Company / Organization</label>
+              <input type="text" id="company" placeholder="Acme Corp" class="form-input" />
+            </div>
+            <div class="input-group full-width">
+              <label for="tagline">Tagline / Bio</label>
+              <textarea id="tagline" placeholder="Crafting digital experiences that matter." class="form-input form-textarea" rows="2"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="form-section">
+          <label class="section-label">Contact</label>
+          <div class="form-grid">
+            <div class="input-group full-width">
+              <label for="email">Email</label>
+              <div class="input-icon-wrapper">
+                <span class="input-icon">✉</span>
+                <input type="email" id="email" placeholder="alex@example.com" class="form-input has-icon" />
+              </div>
+            </div>
+            <div class="input-group full-width">
+              <label for="phone">Phone</label>
+              <div class="input-icon-wrapper">
+                <span class="input-icon">☎</span>
+                <input type="tel" id="phone" placeholder="+1 (555) 000-0000" class="form-input has-icon" />
+              </div>
+            </div>
+            <div class="input-group full-width">
+              <label for="website">Website</label>
+              <div class="input-icon-wrapper">
+                <span class="input-icon">🌐</span>
+                <input type="url" id="website" placeholder="https://yoursite.com" class="form-input has-icon" />
+              </div>
+            </div>
+            <div class="input-group full-width">
+              <label for="location">Location</label>
+              <div class="input-icon-wrapper">
+                <span class="input-icon">📍</span>
+                <input type="text" id="location" placeholder="San Francisco, CA" class="form-input has-icon" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Links -->
+        <div class="form-section">
+          <label class="section-label">Social Links</label>
+          <div class="form-grid">
+            <div class="input-group full-width">
+              <label for="linkedin">LinkedIn</label>
+              <div class="input-icon-wrapper">
+                <span class="input-icon social-icon li-icon">in</span>
+                <input type="text" id="linkedin" placeholder="linkedin.com/in/username" class="form-input has-icon" />
+              </div>
+            </div>
+            <div class="input-group full-width">
+              <label for="github">GitHub</label>
+              <div class="input-icon-wrapper">
+                <span class="input-icon social-icon gh-icon">
+                  <svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                </span>
+                <input type="text" id="github" placeholder="github.com/username" class="form-input has-icon" />
+              </div>
+            </div>
+            <div class="input-group full-width">
+              <label for="twitter">X / Twitter</label>
+              <div class="input-icon-wrapper">
+                <span class="input-icon social-icon tw-icon">𝕏</span>
+                <input type="text" id="twitter" placeholder="@username" class="form-input has-icon" />
+              </div>
+            </div>
+            <div class="input-group full-width">
+              <label for="instagram">Instagram</label>
+              <div class="input-icon-wrapper">
+                <span class="input-icon social-icon ig-icon">◈</span>
+                <input type="text" id="instagram" placeholder="@username" class="form-input has-icon" />
+              </div>
+            </div>
+            <div class="input-group full-width">
+              <label for="behance">Behance</label>
+              <div class="input-icon-wrapper">
+                <span class="input-icon social-icon be-icon">Bē</span>
+                <input type="text" id="behance" placeholder="behance.net/username" class="form-input has-icon" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accent Color -->
+        <div class="form-section">
+          <label class="section-label">Accent Color</label>
+          <div class="color-grid" id="colorGrid">
+            <button class="color-swatch active" data-color="violet" style="background:linear-gradient(135deg,#6366f1,#a855f7)" title="Violet"></button>
+            <button class="color-swatch" data-color="rose" style="background:linear-gradient(135deg,#f43f5e,#ec4899)" title="Rose"></button>
+            <button class="color-swatch" data-color="cyan" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)" title="Cyan"></button>
+            <button class="color-swatch" data-color="emerald" style="background:linear-gradient(135deg,#10b981,#06b6d4)" title="Emerald"></button>
+            <button class="color-swatch" data-color="amber" style="background:linear-gradient(135deg,#f59e0b,#f97316)" title="Amber"></button>
+            <button class="color-swatch" data-color="slate" style="background:linear-gradient(135deg,#334155,#64748b)" title="Slate"></button>
+            <button class="color-swatch" data-color="gold" style="background:linear-gradient(135deg,#b7950b,#d4ac0d)" title="Gold"></button>
+            <button class="color-swatch" data-color="ruby" style="background:linear-gradient(135deg,#be123c,#e11d48)" title="Ruby"></button>
+          </div>
+        </div>
+
+        <!-- Generate Button -->
+        <button class="btn-generate" id="generateBtn" onclick="generateCard()">
+          <span class="btn-generate-inner">
+            <svg viewBox="0 0 24 24" fill="none" width="20" height="20"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Generate Business Card
+          </span>
+        </button>
+      </aside>
+
+      <!-- RIGHT: Preview Panel -->
+      <section class="preview-panel">
+
+        <!-- Template Selector -->
+        <div class="template-selector glass-panel">
+          <h3 class="template-label">Choose Template</h3>
+          <div class="template-grid">
+            <button class="template-btn active" data-template="1" onclick="selectTemplate(1)">
+              <div class="template-thumb template-thumb-1">
+                <div class="tt-img"></div>
+                <div class="tt-lines"><div></div><div></div></div>
+              </div>
+              <span>Elegant</span>
+            </button>
+            <button class="template-btn" data-template="2" onclick="selectTemplate(2)">
+              <div class="template-thumb template-thumb-2">
+                <div class="tt-stripe"></div>
+                <div class="tt-body"><div class="tt-dot"></div><div class="tt-lines2"><div></div><div></div></div></div>
+              </div>
+              <span>Bold</span>
+            </button>
+            <button class="template-btn" data-template="3" onclick="selectTemplate(3)">
+              <div class="template-thumb template-thumb-3">
+                <div class="tt-corner"></div>
+                <div class="tt-center"><div></div><div></div></div>
+              </div>
+              <span>Minimal</span>
+            </button>
+            <button class="template-btn" data-template="4" onclick="selectTemplate(4)">
+              <div class="template-thumb template-thumb-4">
+                <div class="tt-gradient"></div>
+                <div class="tt-circle"></div>
+                <div class="tt-lines4"><div></div><div></div></div>
+              </div>
+              <span>Vivid</span>
+            </button>
+            <button class="template-btn" data-template="5" onclick="selectTemplate(5)">
+              <div class="template-thumb template-thumb-5">
+                <div class="tt-dark"></div>
+                <div class="tt-accentbar"></div>
+                <div class="tt-lines5"><div></div><div></div></div>
+              </div>
+              <span>Dark Pro</span>
+            </button>
+            <button class="template-btn" data-template="6" onclick="selectTemplate(6)">
+              <div class="template-thumb template-thumb-6">
+                <div class="tt-split-l"></div>
+                <div class="tt-split-r"><div></div><div></div></div>
+              </div>
+              <span>Creative</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card Preview -->
+        <div class="card-preview-wrapper glass-panel">
+          <div class="preview-header">
+            <h3>Live Preview</h3>
+            <div class="preview-scale-indicator">Business Card — 3.5&Prime; x 2&Prime;</div>
+          </div>
+          <div class="card-stage">
+            <div class="card-shadow-wrap">
+              <div id="businessCard" class="business-card template-1 color-violet">
+                <!-- Injected by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Download Actions -->
+        <div class="download-panel glass-panel">
+          <h3>Export Your Card</h3>
+          <p>Download in high quality for digital sharing or print</p>
+          <div class="download-actions">
+            <button class="btn-download btn-png" id="downloadPng" onclick="downloadAsPNG()">
+              <div class="btn-dl-icon">
+                <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="btn-dl-text">
+                <span class="btn-dl-title">Download PNG</span>
+                <span class="btn-dl-sub">High-res image</span>
+              </div>
+            </button>
+            <button class="btn-download btn-pdf" id="downloadPdf" onclick="downloadAsPDF()">
+              <div class="btn-dl-icon">
+                <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="btn-dl-text">
+                <span class="btn-dl-title">Download PDF</span>
+                <span class="btn-dl-sub">Print-ready PDF</span>
+              </div>
+            </button>
+          </div>
+          <button class="btn-share" id="shareBtn" onclick="copyCardDetails()">
+            <svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Copy Card Details as Text
+          </button>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
